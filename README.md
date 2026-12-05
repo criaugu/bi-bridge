@@ -36,7 +36,7 @@ Para rodar o projeto localmente:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone https://github.com/ahaugusto/bi-bridge.git
+    git clone https://github.com/criaugu/bi-bridge.git
     ```
 2.  **Instale as dependências:**
     ```bash
