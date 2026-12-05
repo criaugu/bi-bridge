@@ -1,0 +1,774 @@
+/* src/ui/styles.css */
+:root {
+    --bg: #0F172A;
+    --card: #1E293B;
+    --border: #334155;
+    --primary: #3B82F6;
+    --success: #10B981;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --header-h: 50px;
+    --footer-h: 60px;
+    --btn-sec-bg: #334155;
+    --btn-sec-text: #F8FAFC;
+    --btn-sec-hover: #475569;
+}
+
+html[data-theme="light"] {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --border: #E2E8F0;
+    --primary: #2563EB;
+    --success: #059669;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --btn-sec-bg: #E2E8F0;
+    --btn-sec-text: #0F172A;
+    --btn-sec-hover: #CBD5E1;
+}
+
+/* Transição suave para todas as cores ao trocar de tema */
+*, *::before, *::after {
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efeito flash de troca de tema */
+@keyframes themeSwitchFlash {
+    0%   { opacity: 1; }
+    30%  { opacity: 0.15; }
+    100% { opacity: 1; }
+}
+.theme-switching {
+    animation: themeSwitchFlash 0.4s ease;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Trava scroll na janela principal */
+}
+
+/* LAYOUT GLOBAL */
+
+.app-header {
+    height: var(--header-h);
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-shrink: 0;
+    z-index: 50;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    /* Centraliza verticalmente */
+    gap: 8px;
+}
+
+.lang-switcher {
+    display: flex;
+    background: var(--btn-sec-bg);
+    padding: 2px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    height: 34px;
+    box-sizing: border-box;
+    align-items: center;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 8px;
+    height: 100%;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    filter: grayscale(100%);
+    opacity: 0.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 🟢 ESTADO ATIVO: Sem cinza e com fundo destacado */
+.lang-btn.active {
+    background: #ffffff !important;
+    /* Cor de destaque do fundo */
+    filter: grayscale(0%) !important;
+    /* Bandeira colorida */
+    opacity: 1 !important;
+}
+
+.app-title-clickable {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.app-title-clickable:hover {
+    opacity: 0.8;
+}
+
+.app-footer {
+    height: var(--footer-h);
+    background: var(--bg);
+    /* 🟢 Corrigido para variável dinâmica */
+    border-top: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    z-index: 50;
+}
+
+/* ÁREA CENTRAL (SCROLL FIX) */
+#app-content {
+    flex: 1;
+    /* Ocupa o espaço entre header e footer */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* Impede vazamento */
+    min-height: 0;
+    /* O SEGREDO: Permite que o flex encolha para ativar o scroll interno */
+    position: relative;
+}
+
+/* src/ui/styles.css */
+
+/* --- CORREÇÃO DA TELA DE INTRO (STEP 0) --- */
+.intro-screen {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - var(--header-h));
+    background: var(--bg);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* --- TAB BAR (Folder Style) --- */
+.tab-bar {
+    display: flex;
+    align-items: flex-end;
+    background: var(--bg);
+    border-bottom: none;
+    flex-shrink: 0;
+    padding: 8px 8px 0;
+    gap: 2px;
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+}
+
+/* A linha fica na frente das abas inativas via z-index */
+.tab-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 2px 7px;
+    border: 1px solid var(--border);
+    border-bottom: 2px solid transparent;
+    background: var(--bg);
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.2s ease;
+    position: relative;
+    z-index: 1;
+    margin-bottom: -2px;
+}
+
+.tab-btn:hover:not(.active) {
+    color: var(--text);
+    background: var(--card);
+    z-index: 2;
+}
+
+.tab-btn.active {
+    background: var(--card);
+    color: var(--primary);
+    border-color: var(--primary);
+    border-bottom-color: var(--card);
+    font-weight: 700;
+    z-index: 6;
+}
+
+.tab-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+    font-weight: 800;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+.tab-btn.active .tab-num {
+    background: var(--primary);
+    color: white;
+}
+
+.tab-label {
+    font-size: 8.5px;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.content-scroll {
+    flex: 1;
+    /* Cresce para ocupar o resto do #app-content */
+    overflow-y: auto;
+    /* Ativa a rolagem vertical */
+    overflow-x: hidden;
+    padding: 10px 20px 20px;
+}
+
+/* SCROLLBAR MAIS DISCRETA */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* STEP CONTENT */
+.step-content {
+    display: none;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+    padding-bottom: 20px;
+}
+
+.step-content.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* COMPONENTES */
+details {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+summary {
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    user-select: none;
+}
+
+summary:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+summary::after {
+    content: "▼";
+    font-size: 9px;
+    opacity: 0.5;
+    transition: transform 0.2s;
+}
+
+details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+.details-body {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    /* 🟢 Corrigido */
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    /* 🟢 Corrigido */
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.full-height-center {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #1D4ED8;
+}
+
+.btn-secondary {
+    background: var(--btn-sec-bg);
+    color: var(--btn-sec-text);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    outline: none;
+}
+
+.btn-secondary:hover {
+    background: var(--btn-sec-hover);
+}
+
+/* 🟢 Nova classe para os botões pontilhados (Gerar Base e Importar CSV) */
+.btn-outline {
+    width: 100%;
+    padding: 10px 16px;
+    background: transparent;
+    border: 1px dashed var(--primary);
+    color: var(--primary);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: #FFFFFF !important;
+}
+
+.btn-action {
+    width: 100%;
+    padding: 12px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    transition: all 0.2s;
+}
+
+.btn-action:hover {
+    background: var(--primary);
+    color: white;
+}
+
+input,
+select {
+    width: 100%;
+    background: var(--bg);
+    /* 🟢 Corrigido */
+    border: 1px solid var(--border);
+    /* 🟢 Corrigido */
+    color: var(--text);
+    /* 🟢 Corrigido */
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    height: 36px;
+}
+
+textarea {
+    width: 100%;
+    background: var(--bg);
+    /* 🟢 Corrigido */
+    border: 1px solid var(--border);
+    /* 🟢 Corrigido */
+    color: var(--text);
+    /* 🟢 Corrigido */
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* ESPECÍFICOS */
+.briefing-card {
+    background: var(--card);
+    /* 🟢 Corrigido */
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 10px;
+    position: relative;
+    border-left: 3px solid var(--primary);
+}
+
+.remove-btn-corner {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #EF4444;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.remove-btn-corner:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.spec-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    padding: 10px;
+    position: relative;
+}
+
+.spec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+}
+
+.spec-title {
+    font-weight: bold;
+    font-size: 12px;
+    color: white;
+}
+
+.spec-meta {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.remove-btn {
+    color: #EF4444;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    background: none;
+    border: none;
+    padding: 0 5px;
+}
+
+.tokens-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.token-chip {
+    display: flex;
+    align-items: center;
+    background: #0b1120;
+    border: 1px solid var(--border);
+    padding: 5px;
+    border-radius: 4px;
+}
+
+.color-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    margin-right: 8px;
+    border: 1px solid #333;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    background: var(--card);
+    width: 90%;
+    max-width: 340px;
+    max-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.modal-body {
+    padding: 12px 20px;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+/* --- ESTILOS DA MODAL DE AJUDA --- */
+.modal-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 15px 0 10px;
+    letter-spacing: 0.5px;
+}
+
+.separator {
+    height: 1px;
+    background: var(--border);
+    margin: 15px 0;
+    opacity: 0.5;
+}
+
+.faq-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.faq-item {
+    background: var(--bg) !important;
+    /* 🟢 Corrigido */
+    border: 1px solid var(--border) !important;
+    margin-bottom: 4px !important;
+    border-radius: 4px;
+}
+
+.faq-item summary {
+    padding: 8px !important;
+    font-size: 11px !important;
+    color: var(--text) !important;
+}
+
+.faq-item .details-body {
+    padding: 10px !important;
+    font-size: 10px !important;
+    border-top: 1px solid var(--border);
+}
+
+.external-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.external-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.external-card:hover {
+    border-color: var(--primary);
+    background: var(--btn-sec-bg);
+    /* Hover dinâmico corrigido */
+}
+
+.external-card .icon {
+    font-size: 16px;
+}
+
+button.help-button {
+    border-radius: 24px;
+}
+
+button.icon-button {
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: var(--btn-sec-bg);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+button.icon-button:hover {
+    border-color: var(--primary);
+    background: var(--card);
+    transform: scale(1.05);
+}
+
+/* Botão de troca de tema */
+.theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--btn-sec-bg);
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    padding: 0;
+    flex-shrink: 0;
+    transition: all 0.3s ease !important;
+}
+.theme-toggle-btn:hover {
+    border-color: var(--primary);
+    background: var(--card);
+    transform: scale(1.05) !important;
+}
+
+/* BOTÃO VOLTAR AO TOPO (FLUTUANTE) */
+.back-to-top-btn {
+    position: absolute;
+    bottom: 80px;
+    /* Fica logo acima do footer */
+    right: 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    display: none;
+    /* Escondido por padrão, o JS vai mostrar */
+    z-index: 100;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.back-to-top-btn:hover {
+    transform: translateY(-2px);
+    background: #1D4ED8;
+}

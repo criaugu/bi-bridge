@@ -1,0 +1,17 @@
+{
+    "name": "BI Bridge - Design to Data",
+    "id": "1607744231649281413",
+    "api": "1.0.0",
+    "main": "dist/code.js",
+    "ui": "dist/ui.html",
+    "editorType": [
+        "figma"
+    ],
+    "networkAccess": {
+        "allowedDomains": [
+            "*"
+        ],
+        "reasoning": "The AI Briefing Generator feature requires access to multiple external AI APIs (OpenAI, Anthropic, Google Gemini) chosen dynamically by the user. Since the endpoint depends on the provider selected at runtime, wildcard access is necessary."
+    },
+    "documentAccess": "dynamic-page"
+}
