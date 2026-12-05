@@ -9,7 +9,7 @@
         "test": "node --test \"test/*.test.cjs\""
     },
     "author": "Augusto Alves Brasil",
-    "license": "ISC",
+    "license": "MIT",
     "devDependencies": {
         "@figma/plugin-typings": "^1.84.0",
         "@types/js-yaml": "^4.0.9",
